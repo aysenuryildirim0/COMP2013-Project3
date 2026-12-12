@@ -1,4 +1,4 @@
-import type { FormComponentProps } from "./ThriftHappensApp";
+import type { FormComponentProps } from "../types/appTypes";
 import type { Fit, ClothingCategory, ClothingSize } from "../data/data";
 const fits: Fit[] = ["men", "women", "kids"];
 const categories: ClothingCategory[] = [
@@ -17,7 +17,7 @@ export default function FormComponent({
 }: FormComponentProps) {
   return (
     <div>
-      <form action="" onSubmit={handleOnSubmit}>
+      <form onSubmit={handleOnSubmit}>
         <label htmlFor="name">Name: </label>
         <input
           type="text"
@@ -28,7 +28,7 @@ export default function FormComponent({
           required
         />
         <br />
-        <label htmlFor="">Image: </label>
+        <label htmlFor="image">Image: </label>
         <input
           type="text"
           name="image"
@@ -123,7 +123,7 @@ export default function FormComponent({
           min="0"
           required
         />
-        <button>Submit</button>
+        <button type="submit">Submit</button>
       </form>
       <p>{responseMessage}</p>
     </div>
